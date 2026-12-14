@@ -59,12 +59,12 @@ class GraphicAssociateInteractionMarshaller extends ContentMarshaller
                     $fqClass = $this->lookupClass($element);
                     $component = new $fqClass($responseIdentifier, $object, $choices);
 
-                    if (($minAssociations = $this->getDOMElementAttributeAs($element, 'minAssociations', 'integer')) !== null) {
-                        $component->setMinAssociations($minAssociations);
-                    }
-
                     if (($maxAssociations = $this->getDOMElementAttributeAs($element, 'maxAssociations', 'integer')) !== null) {
                         $component->setMaxAssociations($maxAssociations);
+                    }
+
+                    if (($minAssociations = $this->getDOMElementAttributeAs($element, 'minAssociations', 'integer')) !== null) {
+                        $component->setMinAssociations($minAssociations);
                     }
 
                     if (($xmlBase = self::getXmlBase($element)) !== false) {
